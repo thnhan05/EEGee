@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EEGee — Next-Gen Neurotech & AI Learning Platform</title>
+  
+  <meta name="description" content="EEGee combines real-time EEG brainwave sensors with Adaptive AI to measure focus, detect cognitive fatigue, and personalize learning paths.">
+  <meta name="keywords" content="EEGee, Neurotech, EEG, EdTech, AI Learning, Brain-Computer Interface, Focus Score">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Glowing Layers & Background Mesh Grid -->
+  <div class="ambient-glow glow-top-left"></div>
+  <div class="ambient-glow glow-top-right"></div>
+  <div class="ambient-glow glow-center"></div>
+  <div class="ambient-grid-pattern"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ==========================================================================
+       HEADER & MAIN NAVIGATION BAR
+       ========================================================================== -->
+  <header class="navbar-header">
+    <div class="nav-container">
+      
+      <!-- Brand Logo & Title -->
+      <a href="#" class="nav-brand">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="42" stroke="#00F0FF" stroke-width="4" stroke-dasharray="6 6"/>
+            <circle cx="50" cy="50" r="28" stroke="#7000FF" stroke-width="5"/>
+            <circle cx="50" cy="50" r="14" fill="#39FF88"/>
+            <path d="M50 10 V22 M50 78 V90 M10 50 H22 M78 50 H90" stroke="#00F0FF" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">EEGee</span>
+          <span class="brand-tagline">NEUROTECH AI</span>
+        </div>
+      </a>
+
+      <!-- Navigation Mode Selector Tabs -->
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab-btn active" id="pitchTabBtn" data-tab="pitchdeck">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>PITCH DECK</span>
+        </button>
+        <button class="nav-tab-btn" id="demoTabBtn" data-tab="livedemo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>LIVE DEMO</span>
+          <span class="live-pulse-badge">LIVE</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions: BGK Mode & Interactive Demo CTA -->
+      <div class="nav-actions">
+        <button class="bgk-mode-btn" id="bgkModeToggleBtn">
+          <span>★ BGK MODE</span>
+        </button>
+        <button class="nav-cta-btn" id="navCtaBtn">
+          <span>LIVE DEMO →</span>
+        </button>
+        <button class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       TAB 1: PITCH DECK VIEW (12 Interactive Startup Sections)
+       ========================================================================== -->
+  <main class="tab-view active-tab" id="pitchDeckTab">
+
+    <!-- Sticky Quick Sub-navigation Bar for Pitch Deck -->
+    <div class="pitch-quick-nav">
+      <div class="container">
+        <div class="quick-nav-inner">
+          <a href="#hero" class="quick-link active">Hero</a>
+          <a href="#problem" class="quick-link">Problem</a>
+          <a href="#solution" class="quick-link">Solution</a>
+          <a href="#how-it-works" class="quick-link">How It Works</a>
+          <a href="#innovation" class="quick-link">Innovation</a>
+          <a href="#product" class="quick-link">Product</a>
+          <a href="#market" class="quick-link">Market</a>
+          <a href="#competition" class="quick-link">Competition</a>
+          <a href="#business" class="quick-link">Business Model</a>
+          <a href="#roadmap" class="quick-link">Roadmap</a>
+          <a href="#team" class="quick-link">Team</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <section class="section hero-section" id="hero">
+      <canvas id="heroNeuralCanvas" class="hero-bg-canvas"></canvas>
+
+      <div class="container">
+        <div class="hero-grid-layout">
+          
+          <!-- Hero Left Content -->
+          <div class="hero-text-content">
+            <div class="glowing-badge">
+              <span class="badge-dot"></span>
+              <span>NEXT-GEN NEUROTECH & EDTECH PLATFORM</span>
+            </div>
+
+            <h1 class="hero-title">
+              Unlocking the Future of <br>
+              <span class="gradient-text-electric">Brain-Driven Learning</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              EEGee integrates real-time EEG brainwave sensors with Adaptive AI to measure student focus, detect cognitive fatigue, and dynamically optimize learning pathways.
+            </p>
+
+            <div class="hero-cta-group">
+              <button class="btn btn-primary-electric btn-large" id="heroLiveDemoBtn">
+                <span>EXPERIENCE LIVE DEMO</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+
+              <a href="#problem" class="btn btn-secondary-glow btn-large">
+                <span>PITCH PRESENTATION</span>
+              </a>
+            </div>
+
+            <!-- Key Quick Metrics Badges -->
+            <div class="hero-key-metrics">
+              <div class="metric-item">
+                <span class="metric-value">8-CH EEG</span>
+                <span class="metric-label">Dry Electrodes Sensor</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <span class="metric-value">&lt; 50ms</span>
+                <span class="metric-label">Real-Time AI Inference</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <span class="metric-value">3 STATES</span>
+                <span class="metric-label">Focus / Distraction / Fatigue</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visualizer Graphic -->
+          <div class="hero-neural-visualizer">
+            <div class="visualizer-core">
+              <div class="core-ring core-ring-1"></div>
+              <div class="core-ring core-ring-2"></div>
+              <div class="core-ring core-ring-3"></div>
+
+              <div class="core-center-node">
+                <div class="center-brain-icon">🧠</div>
+                <div class="node-tag tag-eeg">EEG STREAM</div>
+                <div class="node-tag tag-ai">AI ENGINE</div>
+                <div class="node-tag tag-focus">92% FOCUS</div>
+              </div>
+            </div>
+
+            <div class="hero-float-card float-top-right glass-card">
+              <span class="float-status-dot"></span>
+              <span>8-Channel Signal Stream: 256Hz</span>
+            </div>
+
+            <div class="hero-float-card float-bottom-left glass-card">
+              <span class="float-status-dot"></span>
+              <span>AI Coach: Active Recommendation</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM SECTION -->
+    <section class="section problem-section" id="problem">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">THE PROBLEM</span>
+          <h2 class="section-title">The Hidden Crisis in Modern Education</h2>
+          <p class="section-desc">
+            Traditional learning methods are blind to student brain states, leading to undetected cognitive fatigue and wasted study hours.
+          </p>
+        </div>
+
+        <div class="problem-cards-grid">
+          <!-- Problem Card 1 -->
+          <div class="glass-card problem-card">
+            <div class="card-num">01</div>
+            <div class="card-icon-wrap icon-red">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3>Invisible Cognitive Fatigue</h3>
+            <p>
+              Students often force themselves to study for hours while in severe mental exhaustion, leading to near-zero information retention and burnout.
+            </p>
+          </div>
+
+          <!-- Problem Card 2 -->
+          <div class="glass-card problem-card">
+            <div class="card-num">02</div>
+            <div class="card-icon-wrap icon-orange">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h3>One-Size-Fits-All Curricula</h3>
+            <p>
+              Current EdTech platforms deliver rigid content schedules that completely ignore individual peak focus windows (Golden Hours).
+            </p>
+          </div>
+
+          <!-- Problem Card 3 -->
+          <div class="glass-card problem-card">
+            <div class="card-num">03</div>
+            <div class="card-icon-wrap icon-cyan">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Delayed Feedback Loop</h3>
+            <p>
+              Exams and test scores only report failure weeks after it happens—offering zero real-time intervention during active learning sessions.
+            </p>
+          </div>
+        </div>
+
+        <!-- Comparison Flow Block -->
+        <div class="glass-card comparison-block">
+          <h3 class="comparison-title text-center">TRADITIONAL VS. EEGEE BRAIN-AI LEARNING LOOP</h3>
+          
+          <div class="comparison-grid">
+            <!-- Traditional Flow -->
+            <div class="comp-col comp-traditional">
+              <div class="comp-header">
+                <span class="comp-badge badge-traditional">TRADITIONAL LEARNING</span>
+                <h4>Fixed Content & Passive Reading</h4>
+              </div>
+              <div class="flow-steps">
+                <div class="flow-step step-bad">Passive Reading</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-step step-bad">Undetected Fatigue</div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-step step-bad">Low Retention</div>
+              </div>
+              <p class="comp-foot">No bio-feedback. High burnout rate.</p>
+            </div>
+
+            <div class="comp-vs-divider">VS</div>
+
+            <!-- EEGee Flow -->
+            <div class="comp-col comp-eegee">
+              <div class="comp-header">
+                <span class="comp-badge badge-eegee">EEGEE NEUROTECH</span>
+                <h4>Real-Time Brain Feedback & Adaptive AI</h4>
+              </div>
+              <div class="flow-steps">
+                <div class="flow-step step-eeg">EEG Signal Stream (8 CH)</div>
+                <div class="flow-arrow active-arrow">↓</div>
+                <div class="flow-step step-ai">AI Real-Time Focus Inference</div>
+                <div class="flow-arrow active-arrow">↓</div>
+                <div class="flow-step step-focus">Fatigue & Distraction Alert</div>
+                <div class="flow-arrow active-arrow">↓</div>
+                <div class="flow-step step-adapt">Adaptive Break / Lesson Shift</div>
+                <div class="flow-arrow active-arrow">↓</div>
+                <div class="flow-step step-good">Maximum Learning Output</div>
+              </div>
+              <p class="comp-foot highlight-foot">Continuous optimization. 40%+ retention boost.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. SOLUTION SECTION -->
+    <section class="section solution-section" id="solution">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">THE SOLUTION</span>
+          <h2 class="section-title">EEGee Adaptive Neurotech Ecosystem</h2>
+          <p class="section-desc">
+            We bridge the gap between human neurophysiology and artificial intelligence to pioneer true Brain-Computer Interface (BCI) education.
+          </p>
+        </div>
+
+        <div class="solution-hero-quote text-center glass-card">
+          <p>
+            “EEGee converts raw EEG brainwaves into real-time actionable learning intelligence—knowing exactly when a student is focused, when they are confused, and when they need rest.”
+          </p>
+        </div>
+
+        <div class="solution-steps-grid">
+          <div class="glass-card solution-card">
+            <div class="step-badge">STEP 01</div>
+            <div class="solution-icon">📡</div>
+            <h3>DETECT</h3>
+            <p class="solution-sub">8-Channel EEG Bio-Sensors</p>
+            <p>Dry-electrode headset streams EEG brainwaves with high fidelity and ultra-low noise.</p>
+          </div>
+
+          <div class="glass-card solution-card">
+            <div class="step-badge">STEP 02</div>
+            <div class="solution-icon">🤖</div>
+            <h3>ANALYZE</h3>
+            <p class="solution-sub">EEGNet + Transformer AI</p>
+            <p>Deep learning models process power spectral density (PSD) to calculate real-time Focus Score (0-100).</p>
+          </div>
+
+          <div class="glass-card solution-card">
+            <div class="step-badge">STEP 03</div>
+            <div class="solution-icon">⚡</div>
+            <h3>ADAPT</h3>
+            <p class="solution-sub">Real-Time Intervention</p>
+            <p>AI Coach dynamically adjusts lesson difficulty, recommends a 5-minute break, or optimizes study schedules.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS PIPELINE SECTION -->
+    <section class="section how-it-works-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">NEURAL PIPELINE</span>
+          <h2 class="section-title">End-to-End Technology Flow</h2>
+          <p class="section-desc">Click any node below to inspect each stage of our EEG signal processing pipeline.</p>
+        </div>
+
+        <div class="pipeline-wrapper glass-card">
+          <div class="pipeline-nodes">
+            
+            <div class="pipeline-node active" data-node="eeg">
+              <div class="node-dot">01</div>
+              <span class="node-label">EEG Headset</span>
+            </div>
+            <div class="pipeline-connector"></div>
+
+            <div class="pipeline-node" data-node="signal">
+              <div class="node-dot">02</div>
+              <span class="node-label">Signal Filter</span>
+            </div>
+            <div class="pipeline-connector"></div>
+
+            <div class="pipeline-node" data-node="feature">
+              <div class="node-dot">03</div>
+              <span class="node-label">Feature PSD</span>
+            </div>
+            <div class="pipeline-connector"></div>
+
+            <div class="pipeline-node" data-node="ai">
+              <div class="node-dot">04</div>
+              <span class="node-label">AI Model</span>
+            </div>
+            <div class="pipeline-connector"></div>
+
+            <div class="pipeline-node" data-node="cognitive">
+              <div class="node-dot">05</div>
+              <span class="node-label">State Inference</span>
+            </div>
+            <div class="pipeline-connector"></div>
+
+            <div class="pipeline-node" data-node="recommendation">
+              <div class="node-dot">06</div>
+              <span class="node-label">Recommendation</span>
+            </div>
+            <div class="pipeline-connector"></div>
+
+            <div class="pipeline-node" data-node="personalized">
+              <div class="node-dot">07</div>
+              <span class="node-label">Adaptive Learning</span>
+            </div>
+
+          </div>
+
+          <!-- Dynamic Pipeline Tooltip Box -->
+          <div class="pipeline-detail-card" id="pipelineDetailCard">
+            <span class="detail-badge" id="nodeBadge">STEP 01</span>
+            <h3 class="detail-title" id="nodeTitle">EEG HEADSET HARDWARE</h3>
+            <p class="detail-desc" id="nodeDesc">
+              8-channel medical-grade dry EEG electrodes capture microvolt brainwave signals at 256Hz sampling frequency over Bluetooth 5.2.
+            </p>
+            <div class="detail-tags" id="nodeTags">
+              <span class="d-tag">8 Channels</span>
+              <span class="d-tag">Dry Electrodes</span>
+              <span class="d-tag">Low-Latency Bluetooth 5.2</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. INNOVATION SECTION -->
+    <section class="section innovation-section" id="innovation">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">WHY EEGEE</span>
+          <h2 class="section-title">Breakthrough Innovation & Differentiation</h2>
+        </div>
+
+        <div class="innovation-grid">
+          <div class="glass-card innovation-card">
+            <span class="inno-num">01</span>
+            <h3>EEG + AI Synergy</h3>
+            <p>Instead of relying on camera gaze or quiz speed, EEGee reads true internal neuro-signals with 90%+ accuracy.</p>
+          </div>
+
+          <div class="glass-card innovation-card">
+            <span class="inno-num">02</span>
+            <h3>Real-Time Loop (&lt; 50ms)</h3>
+            <p>Our edge-optimized neural network processes wave frequencies in milliseconds for instant UI adaptations.</p>
+          </div>
+
+          <div class="glass-card innovation-card">
+            <span class="inno-num">03</span>
+            <h3>Cognitive Fatigue Prevention</h3>
+            <p>AI identifies early Theta wave spikes before the student even realizes they are losing focus.</p>
+          </div>
+        </div>
+
+        <!-- Closed Loop Animation Banner -->
+        <div class="glass-card inno-loop-wrapper">
+          <h4 class="loop-title">THE CLOSED-LOOP LEARNING FLYWHEEL</h4>
+          <div class="loop-nodes-row">
+            <div class="loop-node" id="loop-eeg">EEG Signal</div>
+            <span class="loop-arrow">→</span>
+            <div class="loop-node" id="loop-ai">AI Analysis</div>
+            <span class="loop-arrow">→</span>
+            <div class="loop-node" id="loop-context">Context State</div>
+            <span class="loop-arrow">→</span>
+            <div class="loop-node" id="loop-decision">Smart Decision</div>
+            <span class="loop-arrow">→</span>
+            <div class="loop-node" id="loop-learning">Adaptive Output</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. PRODUCT SECTION -->
+    <section class="section product-section" id="product">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">PRODUCT & HARDWARE</span>
+          <h2 class="section-title">Product Ecosystem & Pricing Structure</h2>
+        </div>
+
+        <div class="product-cards-grid">
+          <!-- Hardware Card -->
+          <div class="glass-card product-card">
+            <span class="prod-badge">HARDWARE HEADSET</span>
+            <h3>EEGee Headset</h3>
+            <div class="prod-price">~13,000,000 VNĐ <span class="price-unit">/ device (DEMO ESTIMATE)</span></div>
+            <ul class="prod-specs">
+              <li><span class="spec-check">✓</span> 8-Channel dry EEG electrodes</li>
+              <li><span class="spec-check">✓</span> Ultra-lightweight & ergonomic design</li>
+              <li><span class="spec-check">✓</span> Bluetooth 5.2 Low Energy</li>
+              <li><span class="spec-check">✓</span> 12+ hour rechargeable battery life</li>
+            </ul>
+            <button class="btn btn-secondary-glow full-btn" id="prodTryDemoBtn">EXPERIENCE LIVE DEMO</button>
+          </div>
+
+          <!-- Software Card -->
+          <div class="glass-card product-card highlight-sw">
+            <span class="prod-badge badge-sw">SaaS APP & AI ENGINE</span>
+            <h3>EEGee Learning App</h3>
+            <div class="prod-price">300,000 VNĐ <span class="price-unit">/ month (DEMO ESTIMATE)</span></div>
+            <ul class="prod-specs">
+              <li><span class="spec-check">✓</span> Real-Time Focus Dashboard</li>
+              <li><span class="spec-check">✓</span> 24/7 AI Neuro-Coach Assistant</li>
+              <li><span class="spec-check">✓</span> Golden Hours Smart Scheduling</li>
+              <li><span class="spec-check">✓</span> Weekly Brainwave Analytics Reports</li>
+            </ul>
+            <button class="btn btn-primary-electric full-btn" id="prodLaunchBtn">LAUNCH APP DEMO</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MARKET OPPORTUNITY SECTION -->
+    <section class="section market-section" id="market">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">MARKET OPPORTUNITY</span>
+          <h2 class="section-title">TAM / SAM / SOM Market Sizing</h2>
+        </div>
+
+        <div class="market-grid-layout">
+          <!-- Concentric Market Card -->
+          <div class="glass-card tam-sam-som-card">
+            <h3>MARKET POTENTIAL</h3>
+            <div class="concentric-rings">
+              <div class="ring-circle ring-tam">
+                <span class="ring-tag">TAM</span>
+                <span class="ring-title">Global EdTech & BCI Market</span>
+                <span class="ring-val">$605 Billion by 2027</span>
+              </div>
+              <div class="ring-circle ring-sam">
+                <span class="ring-tag">SAM</span>
+                <span class="ring-title">Vietnam K-12 & University EdTech</span>
+                <span class="ring-val">$3.0 Billion</span>
+              </div>
+              <div class="ring-circle ring-som">
+                <span class="ring-tag">SOM</span>
+                <span class="ring-title">Initial Target Student Base</span>
+                <span class="ring-val">$15 Million (3-Year Goal)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer Segments Card -->
+          <div class="glass-card customer-segments-card">
+            <h3>TARGET CUSTOMER SEGMENTS</h3>
+            <div class="segment-groups">
+              <div class="segment-block">
+                <div class="segment-icon">🎓</div>
+                <div class="segment-info">
+                  <h4>Students (15–22+ years old)</h4>
+                  <ul>
+                    <li>High school & university students preparing for major exams.</li>
+                    <li>Desire maximum focus in minimum study hours.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="segment-block">
+                <div class="segment-icon">👨‍👩‍👧</div>
+                <div class="segment-info">
+                  <h4>Parents</h4>
+                  <ul>
+                    <li>Seeking scientifically verified learning tools for children.</li>
+                    <li>Require transparent progress reports and focus analytics.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="segment-block">
+                <div class="segment-icon">🏫</div>
+                <div class="segment-info">
+                  <h4>Vietnam Schools, EdTech & Learning Centers</h4>
+                  <ul>
+                    <li>B2B licensing for online LMS & smart classrooms.</li>
+                    <li>Enhances course completion and student retention rates.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COMPETITION SECTION -->
+    <section class="section competition-section" id="competition">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">COMPETITIVE ADVANTAGE</span>
+          <h2 class="section-title">Market Positioning Matrix</h2>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="glass-card comp-table-wrapper">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Feature / Metric</th>
+                <th class="col-eegee-header">EEGee ⚡</th>
+                <th>Muse EEG AI</th>
+                <th>EMOTIV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>EEG Channels</td>
+                <td class="col-eegee"><strong>8 Channels</strong></td>
+                <td>4 Channels</td>
+                <td>5 - 14 Channels</td>
+              </tr>
+              <tr>
+                <td>Real-Time Feedback</td>
+                <td class="col-eegee"><span class="table-check">✓ Yes (Instant UI Response)</span></td>
+                <td>Post-session only</td>
+                <td>Research suite only</td>
+              </tr>
+              <tr>
+                <td>Core Purpose</td>
+                <td class="col-eegee"><strong>Focus Monitoring + AI Lesson Adaptation</strong></td>
+                <td>Meditation Support</td>
+                <td>General Neuroscience</td>
+              </tr>
+              <tr>
+                <td>Electrode Tech</td>
+                <td class="col-eegee">Dry Premium Electrodes</td>
+                <td>Basic Dry Electrodes</td>
+                <td>Wet Electrodes / High Setup Time</td>
+              </tr>
+              <tr>
+                <td>Target Audience</td>
+                <td class="col-eegee"><strong>Students, Parents, EdTech Platforms</strong></td>
+                <td>Mindfulness Seekers</td>
+                <td>Academic Researchers</td>
+              </tr>
+              <tr>
+                <td>Price Point</td>
+                <td class="col-eegee"><strong>Accessible (~13M VNĐ + 300k/mo)</strong></td>
+                <td>~7M - 10M VNĐ</td>
+                <td>~25M - 80M VNĐ</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>USP (Core Differentiator)</td>
+                <td class="col-eegee"><strong>Real-time Focus Measurement + Adaptive Intervention</strong></td>
+                <td>Meditation Audio</td>
+                <td>Raw Data Capture</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Winning Point Banner -->
+        <div class="winning-banner glass-card">
+          <div class="winning-badge">KEY COMPETITIVE ADVANTAGE</div>
+          <p class="winning-text">
+            “We don't just measure focus—we close the loop by real-time AI adaptive lesson intervention.”
+          </p>
+        </div>
+
+        <!-- Market Positioning Chart Canvas -->
+        <div class="glass-card positioning-card">
+          <h3 class="text-center">2D MARKET POSITIONING MAP</h3>
+          <div class="positioning-canvas-wrap">
+            <canvas id="positioningCanvas" width="700" height="350"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 9. BUSINESS MODEL SECTION -->
+    <section class="section business-section" id="business">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">BUSINESS MODEL</span>
+          <h2 class="section-title">Business Model Canvas (BMC)</h2>
+          <p class="section-desc">Click any block to open full details.</p>
+        </div>
+
+        <div class="bmc-grid">
+          <div class="bmc-card" data-bmc="partners">
+            <div class="bmc-icon">🤝</div>
+            <h4>Key Partners</h4>
+            <p>EEG Hardware Manufacturers, EdTech LMS Platforms, Universities & Neuro Labs.</p>
+          </div>
+
+          <div class="bmc-card" data-bmc="activities">
+            <div class="bmc-icon">⚡</div>
+            <h4>Key Activities</h4>
+            <p>EEG AI Algorithm R&D, Dry Electrode Headset Engineering, Adaptive App Development.</p>
+          </div>
+
+          <div class="bmc-card bmc-highlight" data-bmc="value">
+            <div class="bmc-icon">💡</div>
+            <h4>Value Proposition</h4>
+            <p>Real-time EEG Focus Measurement + AI Fatigue Prevention + Personalized Learning.</p>
+          </div>
+
+          <div class="bmc-card" data-bmc="relationships">
+            <div class="bmc-icon">❤️</div>
+            <h4>Customer Relationships</h4>
+            <p>24/7 AI Coach Assistant, Parent Progress Portals, Community Support.</p>
+          </div>
+
+          <div class="bmc-card" data-bmc="segments">
+            <div class="bmc-icon">🎯</div>
+            <h4>Customer Segments</h4>
+            <p>High school & University Students, Exam takers, Parents, B2B Schools & Centers.</p>
+          </div>
+
+          <div class="bmc-card" data-bmc="resources">
+            <div class="bmc-icon">🧠</div>
+            <h4>Key Resources</h4>
+            <p>Proprietary EEG Training Dataset, Patent-pending EEGNet Algorithms, Core Engineering Team.</p>
+          </div>
+
+          <div class="bmc-card" data-bmc="channels">
+            <div class="bmc-icon">📢</div>
+            <h4>Channels</h4>
+            <p>Direct B2C Website, B2B School Partnerships, EdTech Integration APIs.</p>
+          </div>
+
+          <div class="bmc-card" data-bmc="costs">
+            <div class="bmc-icon">📉</div>
+            <h4>Cost Structure</h4>
+            <p>Hardware COGS, Edge AI Server Infrastructure, Software R&D & Marketing.</p>
+          </div>
+
+          <div class="bmc-card bmc-revenue" data-bmc="revenue">
+            <div class="bmc-icon">💰</div>
+            <h4>Revenue Streams</h4>
+            <p>Hardware Sales (~13M VNĐ) + Monthly SaaS Subscriptions (300k VNĐ/mo) + B2B Licenses.</p>
+          </div>
+        </div>
+
+        <!-- Revenue Breakdown Summary -->
+        <div class="revenue-summary-box glass-card">
+          <h3 class="text-center">CORE REVENUE STREAMS</h3>
+          <div class="revenue-chips">
+            <div class="rev-chip">
+              <span class="rev-title">HARDWARE SALES</span>
+              <span class="rev-val">~13,000,000 VNĐ / device</span>
+            </div>
+            <div class="rev-chip">
+              <span class="rev-title">SOFTWARE SUBSCRIPTION</span>
+              <span class="rev-val">300,000 VNĐ / month</span>
+            </div>
+            <div class="rev-chip">
+              <span class="rev-title">B2B ENTERPRISE</span>
+              <span class="rev-val">School Packages & LMS Licensing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ROADMAP SECTION -->
+    <section class="section roadmap-section" id="roadmap">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">ROADMAP</span>
+          <h2 class="section-title">Product Milestone Timeline</h2>
+          <span class="roadmap-badge-note">PROPOSED STRATEGIC ROADMAP</span>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-line"></div>
+          
+          <div class="timeline-item">
+            <div class="timeline-dot">2026</div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-year">2026</span>
+              <h4>PROTOTYPE & AI DEVELOPMENT</h4>
+              <ul>
+                <li>Finalize 8-channel dry EEG hardware prototype</li>
+                <li>Train EEGNet focus classification models on validated datasets</li>
+                <li>Internal beta testing and signal calibration</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot">2027</div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-year">2027</span>
+              <h4>PILOT & PARTNERSHIPS</h4>
+              <ul>
+                <li>Launch pilot trials across 5 schools & learning centers</li>
+                <li>Optimize real-time UI adaptive feedback loops</li>
+                <li>Secure hardware manufacturing supply chains</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot">2028</div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-year">2028</span>
+              <h4>SCALE & B2B EXPANSION</h4>
+              <ul>
+                <li>Mass commercial manufacturing of EEGee Headsets</li>
+                <li>Expand B2B LMS integrations across major institutions</li>
+                <li>Build comprehensive personalized learning ecosystem</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot">2029+</div>
+            <div class="timeline-content glass-card">
+              <span class="timeline-year">2029+</span>
+              <h4>REGIONAL EXPANSION</h4>
+              <ul>
+                <li>Expand to Southeast Asia (Thailand, Singapore, Indonesia)</li>
+                <li>Integrate advanced neuro-feedback apps & wellness monitoring</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. TEAM & ADVISORS SECTION -->
+    <section class="section team-section" id="team">
+      <div class="container">
+        
+        <!-- ADVISORS -->
+        <div class="section-header text-center">
+          <span class="section-tag">ADVISORY BOARD</span>
+          <h2 class="section-title">Expert Advisory Board</h2>
+        </div>
+
+        <div class="advisors-grid">
+          <div class="glass-card advisor-card">
+            <div class="advisor-badge">ADVISOR</div>
+            <h3>PHD. XUAN THE TRAN</h3>
+            <p class="advisor-affil">
+              HAI-Smartlink Research Lab, Anchi STE Company and University of Technology Sydney (UTS)
+            </p>
+          </div>
+
+          <div class="glass-card advisor-card">
+            <div class="advisor-badge">ADVISOR</div>
+            <h3>M.SC. THI THU HUONG LE</h3>
+            <p class="advisor-affil">
+              FTU Innovation and Incubation Space, Foreign Trade University (FTU), Vietnam
+            </p>
+          </div>
+
+          <div class="glass-card advisor-card">
+            <div class="advisor-badge">ADVISOR</div>
+            <h3>PROF. CHIN TENG LIN</h3>
+            <p class="advisor-affil">
+              University of Technology Sydney (UTS) and GrapheneX-UTS Human-centric AI Centre, Sydney, New South Wales, Australia
+            </p>
+          </div>
+        </div>
+
+
+        <!-- CORE TEAM BIO -->
+        <div class="section-header text-center" style="margin-top: 80px;">
+          <span class="section-tag">TEAM BIO</span>
+          <h2 class="section-title">Project Core Team</h2>
+        </div>
+
+        <div class="team-grid-5">
+          
+          <!-- Hoang Mai -->
+          <div class="glass-card team-member-card">
+            <div class="member-header">
+              <div class="member-avatar">HM</div>
+              <div class="member-meta">
+                <h3>HOANG MAI</h3>
+                <span class="role-badge role-biz">Business</span>
+              </div>
+            </div>
+            <ul class="member-achievements">
+              <li>🏆 2nd RUNNER-UP: MasterMind 2025</li>
+              <li>🥉 Third Prize: Gen Tea 2025</li>
+              <li>🥈 2nd RUNNER-UP: Youth Digital Citizen Challenge (YDCC) 2025</li>
+              <li>⭐ Finalist: National SV STARTUP</li>
+              <li>📜 Second Prize: Faculty-level Student Scientific Research Competition FTU</li>
+              <li>🚀 Finalist: APEC Innovation II</li>
+              <li>🌐 Youth Advisor Group of UNFPA VN</li>
+            </ul>
+          </div>
+
+          <!-- Hoang T Thu Huong -->
+          <div class="glass-card team-member-card">
+            <div class="member-header">
+              <div class="member-avatar avatar-purple">HH</div>
+              <div class="member-meta">
+                <h3>HOANG T THU HUONG</h3>
+                <span class="role-badge role-mkt">Marketing</span>
+              </div>
+            </div>
+            <ul class="member-achievements">
+              <li>👑 President of F2F Community - FIIS FTU</li>
+              <li>🚀 Top 30: KBS 2026 - Khởi nghiệp cùng Kawai (TEC FTU)</li>
+              <li>🥈 Second Prize: Nghe An Gifted Student Competition - Physics 2024</li>
+            </ul>
+          </div>
+
+          <!-- Vo Thien Nhan -->
+          <div class="glass-card team-member-card">
+            <div class="member-header">
+              <div class="member-avatar avatar-cyan">TN</div>
+              <div class="member-meta">
+                <h3>VO THIEN NHAN</h3>
+                <span class="role-badge role-tech">Technology</span>
+              </div>
+            </div>
+            <ul class="member-achievements">
+              <li>🥈 Runner-up: VietFuture Awards 2025</li>
+              <li>🥉 Third Prize: National Student Artificial Intelligence Olympiad 2025</li>
+              <li>🥈 Silver Honour (Top 7%): International Astronomy & Astrophysics Competition</li>
+              <li>💯 Perfect score 100/100 & Rank 68th: Code Tour 2025 - Code Challenge #1</li>
+              <li>⭐ Top 5 Finalist: Youth Digital Citizen Challenge 2025</li>
+            </ul>
+          </div>
+
+          <!-- To Manh Hung -->
+          <div class="glass-card team-member-card">
+            <div class="member-header">
+              <div class="member-avatar avatar-gold">MH</div>
+              <div class="member-meta">
+                <h3>TO MANH HUNG</h3>
+                <span class="role-badge role-fin">Finance</span>
+              </div>
+            </div>
+            <ul class="member-achievements">
+              <li>🚀 Finalist: The 2nd APEC INNOVATION Competition (2025–2026)</li>
+              <li>💡 Finalist: NTU Creative Startup Ideas Competition (2026)</li>
+              <li>🏆 Top 11 – The 8th SV Startup Competition (HUST 2026)</li>
+              <li>📊 Top 4 – Procurement Function, Interchain Competition</li>
+              <li>📄 01 Publication on FWPS (FWPS 2025.2.4.14 – Vol. 2, No. 4)</li>
+            </ul>
+          </div>
+
+          <!-- Le Xuan Tung -->
+          <div class="glass-card team-member-card">
+            <div class="member-header">
+              <div class="member-avatar avatar-green">XT</div>
+              <div class="member-meta">
+                <h3>LE XUAN TUNG</h3>
+                <span class="role-badge role-dev">Development</span>
+              </div>
+            </div>
+            <ul class="member-achievements">
+              <li>🥇 First Prize (National Level) – VISEF 2021–2022</li>
+              <li>🚀 Finalist: The 2nd APEC INNOVATION Competition (2025–2026)</li>
+              <li>💡 Finalist: NTU Creative Startup Ideas Competition (2026)</li>
+              <li>🏆 Top 11 – The 8th SV Startup Competition (HUST 2026)</li>
+              <li>📄 01 Publication on FWPS (FWPS 2025.2.4.14 – Vol. 2, No. 4)</li>
+            </ul>
+          </div>
+
+        </div>
+
+
+        <!-- PARTNERS -->
+        <div class="section-header text-center" style="margin-top: 80px;">
+          <span class="section-tag">PARTNERS & AFFILIATIONS</span>
+          <h2 class="section-title">Research Partners & Grants</h2>
+        </div>
+
+        <div class="partners-grid">
+          <div class="glass-card partner-chip">
+            <span class="partner-name">NHMRC</span>
+            <span class="partner-sub">Australian National Health and Medical Research Council</span>
+          </div>
+
+          <div class="glass-card partner-chip">
+            <span class="partner-name">Australian Research Council</span>
+            <span class="partner-sub">Australian Government</span>
+          </div>
+
+          <div class="glass-card partner-chip">
+            <span class="partner-name">Defence Innovation Hub</span>
+            <span class="partner-sub">Australia Defence Innovation Hub</span>
+          </div>
+
+          <div class="glass-card partner-chip">
+            <span class="partner-name">CRC-P Grants</span>
+            <span class="partner-sub">Cooperative Research Centres Projects</span>
+          </div>
+
+          <div class="glass-card partner-chip">
+            <span class="partner-name">UTS</span>
+            <span class="partner-sub">University of Technology Sydney</span>
+          </div>
+
+          <div class="glass-card partner-chip">
+            <span class="partner-name">Qualcomm</span>
+            <span class="partner-sub">Leading Mobile & AI Technology</span>
+          </div>
+
+          <div class="glass-card partner-chip">
+            <span class="partner-name">ANCHI</span>
+            <span class="partner-sub">Science - Technology - Education</span>
+          </div>
+
+          <div class="glass-card partner-chip">
+            <span class="partner-name">Joondalup Health Campus</span>
+            <span class="partner-sub">Part of Ramsay Health Care</span>
+          </div>
+
+          <div class="glass-card partner-chip">
+            <span class="partner-name">PiEEG</span>
+            <span class="partner-sub">Bio-signal Hardware Innovation</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 12. CLOSING SECTION -->
+    <section class="section closing-section" id="closing">
+      <canvas id="closingNeuralCanvas" class="closing-bg-canvas"></canvas>
+
+      <div class="container text-center closing-content">
+        <div class="closing-brand">EEGee</div>
+        <h2 class="closing-title">
+          Unlocking Human Potential <br>
+          <span class="gradient-text-electric">Through Brain Science</span>
+        </h2>
+        <p class="closing-sub">
+          Join us in pioneering the next era of adaptive BCI education.
+        </p>
+        <button class="btn btn-primary-electric btn-large" id="closingDemoBtn">
+          <span>EXPERIENCE DEMO APP NOW</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       TAB 2: LIVE DEMO DASHBOARD VIEW
+       ========================================================================== -->
+  <main class="tab-view" id="liveDemoTab">
+    <div class="container">
+      
+      <!-- Top Status Header Bar -->
+      <div class="demo-top-bar glass-card">
+        <div class="top-bar-inner">
+          <div class="demo-title-group">
+            <h2 class="demo-title">EEGee AI Neuro-Dashboard <span class="sub">// SIMULATION MODE</span></h2>
+            <div class="status-tags">
+              <span class="status-badge" id="eegConnStatus">
+                <span class="status-dot red-dot" id="eegDot"></span>
+                <span id="eegStatusText">EEG DISCONNECTED</span>
+              </span>
+              <span class="status-badge status-ai">
+                <span class="status-dot green-dot"></span>
+                <span>AI ENGINE: ONLINE (&lt;50ms)</span>
+              </span>
+              <span class="demo-mode-tag">DEMO MODE ACTIVE</span>
+            </div>
+          </div>
+
+          <div class="demo-top-actions">
+            <button class="btn btn-connect-eeg" id="connectEegBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span id="connectBtnText">CONNECT EEG</span>
+            </button>
+
+            <button class="btn btn-60s-demo" id="start60sDemoBtn">
+              <span>▶ START 60-SEC DEMO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 60-Second Demo Automated Progress Banner -->
+      <div class="demo-progress-banner glass-card hidden" id="demoProgressBanner">
+        <div class="banner-inner">
+          <div class="banner-info">
+            <span class="banner-title">AUTOMATED JUDGE DEMO IN PROGRESS</span>
+            <span class="banner-step-text" id="demoStepText">Initializing EEG Stream...</span>
+          </div>
+          <div class="banner-bar-wrap">
+            <div class="banner-bar-fill" id="demoProgressBar"></div>
+          </div>
+          <span class="banner-timer" id="demoCountdown">60s</span>
+          <button class="banner-stop-btn" id="stop60sDemoBtn">STOP</button>
+        </div>
+      </div>
+
+      <!-- Live Demo Inner Sub-Navigation -->
+      <div class="demo-subnav-bar">
+        <div class="demo-subnav-inner">
+          <button class="subnav-btn active" data-subtab="live">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>LIVE SESSION</span>
+          </button>
+          <button class="subnav-btn" data-subtab="analytics">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>ANALYTICS</span>
+          </button>
+          <button class="subnav-btn" data-subtab="schedule">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>MY SCHEDULE</span>
+          </button>
+          <button class="subnav-btn" data-subtab="aicoach">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>AI COACH</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           SUBTAB 1: LIVE SESSION DASHBOARD
+           ==================================================================== -->
+      <div class="demo-subtab-view active-subtab" id="subtab-live">
+        
+        <!-- Session Control Bar -->
+        <div class="session-control-card glass-card span-full" style="margin-bottom: 28px;">
+          <div class="session-timer-wrap">
+            <span class="timer-label">SESSION DURATION:</span>
+            <span class="timer-display" id="sessionTimerDisplay">00:00:00</span>
+          </div>
+
+          <div class="session-btn-group">
+            <button class="btn btn-start btn-ctrl" id="startSessionBtn">▶ START SESSION</button>
+            <button class="btn btn-pause btn-ctrl" id="pauseSessionBtn" disabled>⏸ PAUSE</button>
+            <button class="btn btn-end btn-ctrl" id="endSessionBtn" disabled>⏹ END SESSION</button>
+          </div>
+
+          <div class="session-status-tag" id="sessionStateBadge">READY TO START</div>
+        </div>
+
+        <!-- 3-Column Grid Layout -->
+        <div class="demo-grid-main">
+
+          <!-- Left Column: 8-Channel EEG Waveform Visualizer -->
+          <div class="glass-card eeg-waveform-card span-half">
+            <div class="card-header-flex">
+              <h3>8-CHANNEL REAL-TIME EEG STREAM</h3>
+              <span class="simulated-badge">SIMULATED DATA (256Hz)</span>
+            </div>
+
+            <div class="eeg-canvas-container">
+              <canvas id="eegWaveformCanvas"></canvas>
+            </div>
+
+            <div class="eeg-ch-legend">
+              <span class="ch-badge">CH1: Fp1 (Frontal)</span>
+              <span class="ch-badge">CH2: Fp2 (Frontal)</span>
+              <span class="ch-badge">CH3: C3 (Central)</span>
+              <span class="ch-badge">CH4: C4 (Central)</span>
+              <span class="ch-badge">CH5: P3 (Parietal)</span>
+              <span class="ch-badge">CH6: P4 (Parietal)</span>
+              <span class="ch-badge">CH7: O1 (Occipital)</span>
+              <span class="ch-badge">CH8: O2 (Occipital)</span>
+            </div>
+          </div>
+
+          <!-- Middle Column: Focus Gauge Score & Cognitive State -->
+          <div class="center-gauge-column">
+            
+            <!-- Focus Score Gauge Card -->
+            <div class="glass-card focus-gauge-card text-center">
+              <h3>REAL-TIME FOCUS SCORE</h3>
+
+              <div class="gauge-wrapper">
+                <svg class="gauge-svg" viewBox="0 0 200 200">
+                  <circle class="gauge-bg" cx="100" cy="100" r="85"/>
+                  <circle class="gauge-fill" id="gaugeCircleFill" cx="100" cy="100" r="85" stroke-dasharray="534" stroke-dashoffset="80"/>
+                </svg>
+
+                <div class="gauge-text-content">
+                  <span class="score-number" id="focusScoreValue">85</span>
+                  <span class="score-max">/ 100</span>
+                  <span class="score-label-badge badge-high" id="focusStateLabel">HIGH FOCUS</span>
+                </div>
+              </div>
+
+              <div class="score-range-indicator">
+                <span class="range-pill pill-green">75-100: HIGH</span>
+                <span class="range-pill pill-yellow">50-74: MODERATE</span>
+                <span class="range-pill pill-red">0-49: FATIGUE</span>
+              </div>
+            </div>
+
+            <!-- Cognitive State Indicator Card -->
+            <div class="glass-card state-card">
+              <div class="card-header-flex">
+                <h3>COGNITIVE STATE</h3>
+                <span class="confidence-tag">Confidence: <strong id="confidenceVal">91%</strong></span>
+              </div>
+
+              <div class="state-chips-grid">
+                <div class="state-chip state-focused active" id="stateChipFocused">
+                  <div class="state-icon">🎯</div>
+                  <span class="state-title">FOCUSED</span>
+                </div>
+                <div class="state-chip state-distracted" id="stateChipDistracted">
+                  <div class="state-icon">⚡</div>
+                  <span class="state-title">DISTRACTED</span>
+                </div>
+                <div class="state-chip state-fatigued" id="stateChipFatigued">
+                  <div class="state-icon">😴</div>
+                  <span class="state-title">FATIGUED</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Brain Bands PSD & AI Insights -->
+          <div class="glass-card brain-bands-card">
+            <div class="card-header-flex">
+              <h3>BRAINWAVE FREQUENCY BANDS</h3>
+              <span class="simulated-badge">PSD POWER</span>
+            </div>
+
+            <div class="bands-list">
+              <div class="band-item">
+                <div class="band-info">
+                  <span class="band-name">Alpha (8–12 Hz) <small>- Relaxation</small></span>
+                  <span class="band-val" id="valAlpha">72%</span>
+                </div>
+                <div class="band-bar-bg">
+                  <div class="band-bar-fill bar-alpha" id="barAlpha" style="width: 72%;"></div>
+                </div>
+              </div>
+
+              <div class="band-item">
+                <div class="band-info">
+                  <span class="band-name">Beta (13–30 Hz) <small>- Active Focus</small></span>
+                  <span class="band-val" id="valBeta">84%</span>
+                </div>
+                <div class="band-bar-bg">
+                  <div class="band-bar-fill bar-beta" id="barBeta" style="width: 84%;"></div>
+                </div>
+              </div>
+
+              <div class="band-item">
+                <div class="band-info">
+                  <span class="band-name">Theta (4–7 Hz) <small>- Drowsiness</small></span>
+                  <span class="band-val" id="valTheta">35%</span>
+                </div>
+                <div class="band-bar-bg">
+                  <div class="band-bar-fill bar-theta" id="barTheta" style="width: 35%;"></div>
+                </div>
+              </div>
+
+              <div class="band-item">
+                <div class="band-info">
+                  <span class="band-name">Gamma (30–100 Hz) <small>- Insight</small></span>
+                  <span class="band-val" id="valGamma">58%</span>
+                </div>
+                <div class="band-bar-bg">
+                  <div class="band-bar-fill bar-gamma" id="barGamma" style="width: 58%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Full Width Row: Real-Time AI Insights & Action Recommendations -->
+          <div class="glass-card ai-insight-card span-half">
+            <div class="card-header-flex">
+              <div class="ai-insight-title">
+                <span class="ai-sparkle">✨</span>
+                <h3>AI REAL-TIME NEURO-INSIGHT</h3>
+              </div>
+              <span class="ai-status-pulse">ANALYZING STREAM...</span>
+            </div>
+
+            <p class="ai-text-main" id="aiInsightMainText">
+              Student maintains a stable high-focus state. Beta wave ratio is optimal for complex problem-solving.
+            </p>
+
+            <div class="ai-recommendation-note" id="aiInsightSubText">
+              Recommendation: Continue the current learning session for another 15 minutes before taking a scheduled break.
+            </div>
+          </div>
+
+          <div class="glass-card adaptive-card">
+            <div class="card-header-flex">
+              <h3>ADAPTIVE INTERVENTION</h3>
+              <span class="auto-adapt-badge">AUTO-APPLY READY</span>
+            </div>
+
+            <div class="adaptive-list">
+              <div class="adapt-item">
+                <span class="check">✓</span>
+                <span>Optimal difficulty calibration</span>
+              </div>
+              <div class="adapt-item">
+                <span class="check">✓</span>
+                <span>Automatic break notification on fatigue</span>
+              </div>
+              <div class="adapt-item">
+                <span class="check">✓</span>
+                <span>Content shift to visual mode</span>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary-glow full-btn" id="applyRecommendationBtn">
+              APPLY ADAPTIVE ACTION
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           SUBTAB 2: ANALYTICS DASHBOARD
+           ==================================================================== -->
+      <div class="demo-subtab-view" id="subtab-analytics">
+        <div class="analytics-grid">
+          
+          <div class="glass-card analytics-chart-card span-half">
+            <h3>HISTORICAL FOCUS SCORE TIMELINE</h3>
+            <p class="sub-text">Continuous focus score tracking across recent learning sessions.</p>
+            <div class="analytics-canvas-wrap">
+              <canvas id="analyticsTimelineCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card stat-metric-box">
+            <div class="stat-num">84.2%</div>
+            <div class="stat-lbl">AVG FOCUS SCORE</div>
+          </div>
+
+          <div class="glass-card stat-metric-box">
+            <div class="stat-num">4h 12m</div>
+            <div class="stat-lbl">TOTAL HIGH FOCUS TIME</div>
+          </div>
+
+          <div class="glass-card stat-metric-box">
+            <div class="stat-num">98%</div>
+            <div class="stat-lbl">FATIGUE PREVENTED</div>
+          </div>
+
+          <div class="glass-card stat-metric-box">
+            <div class="stat-num">18:30</div>
+            <div class="stat-lbl">PEAK GOLDEN HOUR</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           SUBTAB 3: MY SCHEDULE (GOLDEN HOURS)
+           ==================================================================== -->
+      <div class="demo-subtab-view" id="subtab-schedule">
+        <div class="schedule-container">
+          
+          <div class="glass-card golden-hours-card">
+            <div class="gh-title">
+              <span class="gh-icon">☀️</span>
+              <h3>YOUR GOLDEN HOURS</h3>
+            </div>
+            <p class="gh-desc">
+              Based on your historical EEG bio-signal data, your brain reaches peak cognitive performance during:
+            </p>
+            <div class="gh-time-display">18:30 – 20:30</div>
+            <p class="gh-desc">
+              Schedule your most challenging subjects (e.g. Mathematics, Physics, Programming) during this 2-hour window.
+            </p>
+          </div>
+
+          <div class="glass-card weekly-schedule-card">
+            <h3>AI OPTIMIZED WEEKLY SCHEDULE</h3>
+
+            <div class="schedule-items-list">
+              <div class="schedule-row">
+                <span class="sched-day">MON</span>
+                <span class="sched-time">18:30 - 20:00</span>
+                <span class="sched-subject">Advanced Mathematics</span>
+                <span class="sched-tag tag-high">GOLDEN WINDOW</span>
+              </div>
+              <div class="schedule-row">
+                <span class="sched-day">TUE</span>
+                <span class="sched-time">19:00 - 20:30</span>
+                <span class="sched-subject">AI & Signal Processing</span>
+                <span class="sched-tag tag-high">GOLDEN WINDOW</span>
+              </div>
+              <div class="schedule-row">
+                <span class="sched-day">WED</span>
+                <span class="sched-time">16:00 - 17:30</span>
+                <span class="sched-subject">English & Literature</span>
+                <span class="sched-tag tag-medium">MODERATE WINDOW</span>
+              </div>
+              <div class="schedule-row">
+                <span class="sched-day">THU</span>
+                <span class="sched-time">18:30 - 20:00</span>
+                <span class="sched-subject">Physics Lab Problems</span>
+                <span class="sched-tag tag-high">GOLDEN WINDOW</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           SUBTAB 4: AI COACH CHAT
+           ==================================================================== -->
+      <div class="demo-subtab-view" id="subtab-aicoach">
+        <div class="ai-coach-container">
+          <div class="glass-card chat-wrapper-card">
+            
+            <div class="chat-header">
+              <div class="chat-avatar">🤖</div>
+              <div class="chat-info">
+                <h4>EEGee AI Neuro-Coach</h4>
+                <span class="chat-status">● Online | Connected to EEG Stream</span>
+              </div>
+            </div>
+
+            <div class="chat-messages-area" id="chatMessagesArea">
+              <div class="chat-msg msg-ai">
+                <div class="msg-bubble">
+                  Hello! I am your EEGee AI Neuro-Coach. I analyze your brainwave patterns to help you study smarter, prevent fatigue, and optimize your schedule. How can I help you today?
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-quick-actions">
+              <button class="quick-chip" data-question="Why was my focus lower today?">Why was my focus lower today?</button>
+              <button class="quick-chip" data-question="Analyze my session">Analyze my session</button>
+              <button class="quick-chip" data-question="Build my schedule">Build my schedule</button>
+            </div>
+
+            <div class="chat-input-row">
+              <input type="text" id="chatInputField" placeholder="Ask your AI Neuro-Coach anything...">
+              <button class="btn btn-primary-electric" id="chatSendBtn">SEND</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODALS & OVERLAYS
+       ========================================================================== -->
+
+  <!-- 1. Session Summary Report Modal -->
+  <div class="modal-overlay hidden" id="summaryModalOverlay">
+    <div class="glass-card modal-card">
+      <button class="modal-close-btn" id="closeSummaryModal">&times;</button>
+      
+      <div class="modal-header">
+        <div class="modal-icon">📊</div>
+        <h2>SESSION SUMMARY REPORT</h2>
+        <p>EEG Real-time Bio-feedback Analytics</p>
+      </div>
+
+      <div class="summary-metrics-grid">
+        <div class="sum-box">
+          <span class="sum-val" id="sumAvgFocus">84%</span>
+          <span class="sum-lbl">AVG FOCUS</span>
+        </div>
+        <div class="sum-box">
+          <span class="sum-val" id="sumPeakFocus">94%</span>
+          <span class="sum-lbl">PEAK FOCUS</span>
+        </div>
+        <div class="sum-box">
+          <span class="sum-val" id="sumFatigue">Low</span>
+          <span class="sum-lbl">FATIGUE RISK</span>
+        </div>
+        <div class="sum-box">
+          <span class="sum-val" id="sumDuration">24 min</span>
+          <span class="sum-lbl">DURATION</span>
+        </div>
+      </div>
+
+      <div class="recommended-break-box">
+        🎉 Great job! You achieved 20+ minutes of sustained high focus. A 5-minute break is recommended before starting your next session.
+      </div>
+
+      <div class="summary-chart-wrap">
+        <h4>SESSION FOCUS TIMELINE</h4>
+        <canvas id="summaryChartCanvas" width="500" height="180"></canvas>
+      </div>
+
+      <button class="btn btn-primary-electric full-btn" id="closeSummaryBtn">CLOSE REPORT</button>
+    </div>
+  </div>
+
+  <!-- 2. Business Model Canvas Modal -->
+  <div class="modal-overlay hidden" id="bmcModalOverlay">
+    <div class="glass-card modal-card">
+      <button class="modal-close-btn" id="closeBmcModal">&times;</button>
+      
+      <div class="modal-header">
+        <div class="modal-icon" id="bmcModalIcon">💡</div>
+        <h2 id="bmcModalTitle">Business Model Element</h2>
+      </div>
+
+      <div class="bmc-modal-body" id="bmcModalBody">
+        Content details...
+      </div>
+
+      <button class="btn btn-secondary-glow full-btn" id="closeBmcBtn">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       BGK PRESENTATION MODE FLOATING OVERLAY BAR
+       ========================================================================== -->
+  <div class="bgk-floating-bar hidden" id="bgkFloatingBar">
+    <div class="bgk-bar-inner">
+      <span class="bgk-title-tag">★ BGK PRESENTATION MODE</span>
+      
+      <div class="bgk-steps-list">
+        <button class="bgk-step-btn active" data-bgk-step="0">01 Problem</button>
+        <button class="bgk-step-btn" data-bgk-step="1">02 Solution</button>
+        <button class="bgk-step-btn" data-bgk-step="2">03 Tech</button>
+        <button class="bgk-step-btn" data-bgk-step="3">04 Market</button>
+        <button class="bgk-step-btn" data-bgk-step="4">05 Business</button>
+        <button class="bgk-step-btn" data-bgk-step="5">06 Live Demo</button>
+      </div>
+
+      <div class="bgk-nav-btns">
+        <button class="bgk-nav-arrow" id="bgkPrevBtn">← PREV</button>
+        <button class="bgk-nav-arrow highlight-arrow" id="bgkNextBtn">NEXT →</button>
+      </div>
+
+      <button class="bgk-exit-btn" id="bgkExitBtn" aria-label="Exit BGK Mode">&times;</button>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
